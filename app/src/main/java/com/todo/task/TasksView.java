@@ -75,7 +75,12 @@ public class TasksView extends MasterDetailLayout {
         addBackdropClickListener(e -> grid.deselectAll());
         addDetailEscapePressListener(e -> grid.deselectAll());
 
-        var addButton = new Button("Add Task", e -> new AddTaskDialog().open());
+        var addButton = new Button("Add Task", e -> new AddTaskDialog(taskDetails -> {
+            service.save(taskDetails);
+            grid.getDataProvider().refreshAll();
+        },
+                this::handleException
+        ).open());
 
         // Layout view
         setSizeFull();
