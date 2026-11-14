@@ -1,6 +1,7 @@
 package com.todo.task;
 
 import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H1;
@@ -8,6 +9,7 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.masterdetaillayout.MasterDetailLayout;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
@@ -73,12 +75,19 @@ public class TasksView extends MasterDetailLayout {
         addBackdropClickListener(e -> grid.deselectAll());
         addDetailEscapePressListener(e -> grid.deselectAll());
 
+        var addButton = new Button("Add Task", e -> new AddTaskDialog().open());
+
         // Layout view
         setSizeFull();
         UI.getCurrentOrThrow().getPage().retrieveExtendedClientDetails(details -> handleScreenWidth(details.getScreenWidth()));
         setExpandMaster(true);
 
-        var listLayout = new VerticalLayout(new H1("Tasks"), searchField, grid);
+        var toolbar = new HorizontalLayout();
+        toolbar.setWidthFull();
+        toolbar.addToStart(searchField);
+        toolbar.addToEnd(addButton);
+
+        var listLayout = new VerticalLayout(new H1("Tasks"), toolbar, grid);
         listLayout.setSizeFull();
         grid.setSizeFull();
 
