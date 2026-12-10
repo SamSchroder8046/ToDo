@@ -56,21 +56,37 @@ public class TaskDetails {
     }
 
     public LocalDateTime getDatetimeDue() {
-        ZonedDateTime zonedDateTime = getTimestampDue().atZoneSameInstant(ZoneId.of("Europe/London")); // assumes user is in UK
+        OffsetDateTime timestampDue = getTimestampDue();
+        if (timestampDue == null) {
+            return null;
+        }
+        ZonedDateTime zonedDateTime = timestampDue.atZoneSameInstant(ZoneId.of("Europe/London")); // assumes user is in UK
         return zonedDateTime.toLocalDateTime();
     }
 
     public LocalDateTime getDatetimeDue(String zoneId) {
-        ZonedDateTime zonedDateTime = getTimestampDue().atZoneSameInstant(ZoneId.of(zoneId)); // assumes user is in UK
+        OffsetDateTime timestampDue = getTimestampDue();
+        if (timestampDue == null) {
+            return null;
+        }
+        ZonedDateTime zonedDateTime = timestampDue.atZoneSameInstant(ZoneId.of(zoneId)); // assumes user is in UK
         return zonedDateTime.toLocalDateTime();
     }
 
     public void setDatetimeDue(LocalDateTime datetime) {
+        if (datetime == null) {
+            this.timestampDue = null;
+            return;
+        }
         ZonedDateTime zonedDateTime = datetime.atZone(ZoneId.of("Europe/London"));
         this.timestampDue = zonedDateTime.toOffsetDateTime();
     }
 
     public void setDatetimeDue(LocalDateTime datetime, String zoneId) {
+        if (datetime == null) {
+            this.timestampDue = null;
+            return;
+        }
         ZonedDateTime zonedDateTime = datetime.atZone(ZoneId.of(zoneId));
         this.timestampDue = zonedDateTime.toOffsetDateTime();
     }

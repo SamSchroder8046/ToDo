@@ -39,4 +39,12 @@ public class TaskService {
     public void delete(TaskDetails taskDetails) {
         taskDetailsRepository.delete(taskDetails);
     }
+
+    @Transactional
+    public void setComplete(Long taskId, boolean complete) {
+        var task = taskDetailsRepository.findById(taskId)
+                .orElseThrow(() -> new IllegalArgumentException("Task not found: " + taskId));
+        task.setComplete(complete);
+        taskDetailsRepository.save(task);
+    }
 }
