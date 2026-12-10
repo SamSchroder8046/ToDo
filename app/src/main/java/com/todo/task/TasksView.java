@@ -42,6 +42,18 @@ public class TasksView extends MasterDetailLayout {
         grid.addComponentColumn(task -> {
             Checkbox checkbox = new Checkbox();
             checkbox.setValue(task.complete());
+            checkbox.addValueChangeListener(event -> {
+                if (!event.isFromClient()) {
+                    return;
+                }
+                try {
+                    service.setComplete(task.taskId(), event.getValue());
+                    grid.getDataProvider().refreshAll();
+                } catch (RuntimeException ex) {
+                    handleException(ex);
+                    grid.getDataProvider().refreshAll(); // Revert UI to match DB
+                }
+            });
             return checkbox;
         }).setHeader("Complete").setSortProperty(TaskItem.SORT_PROPERTY_COMPLETE);
         grid.addColumn(task -> task.timestampDue() != null ? task.timestampDue().format(formatter) : "No deadline").setHeader("Due").setSortProperty(TaskItem.SORT_PROPERTY_TIMESTAMP_DUE);
